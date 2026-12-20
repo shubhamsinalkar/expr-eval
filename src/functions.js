@@ -352,3 +352,4 @@ export function sum(array) {
     return total + Number(value);
   }, 0);
 }
+// cobbler: test PR to check SonarQube PR analysis (will be closed)
