@@ -251,7 +251,15 @@ export function setVar(name, value, variables) {
 }
 
 export function arrayIndex(array, index) {
-  return array[index | 0];
+  // Convert to a signed 32-bit integer. `- 0` rejects BigInt and Symbol with the
+  // right TypeError; NaN and the infinities end up as index 0.
+  var int = Math.trunc(index - 0) % 4294967296;
+  if (int >= 2147483648) {
+    int -= 4294967296;
+  } else if (int < -2147483648) {
+    int += 4294967296;
+  }
+  return array[int || 0];
 }
 
 export function max(array) {
