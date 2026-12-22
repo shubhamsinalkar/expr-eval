@@ -1,16 +1,16 @@
-export var INUMBER = 'INUMBER';
-export var IOP1 = 'IOP1';
-export var IOP2 = 'IOP2';
-export var IOP3 = 'IOP3';
-export var IVAR = 'IVAR';
-export var IVARNAME = 'IVARNAME';
-export var IFUNCALL = 'IFUNCALL';
-export var IFUNDEF = 'IFUNDEF';
-export var IEXPR = 'IEXPR';
-export var IEXPREVAL = 'IEXPREVAL';
-export var IMEMBER = 'IMEMBER';
-export var IENDSTATEMENT = 'IENDSTATEMENT';
-export var IARRAY = 'IARRAY';
+export const INUMBER = 'INUMBER';
+export const IOP1 = 'IOP1';
+export const IOP2 = 'IOP2';
+export const IOP3 = 'IOP3';
+export const IVAR = 'IVAR';
+export const IVARNAME = 'IVARNAME';
+export const IFUNCALL = 'IFUNCALL';
+export const IFUNDEF = 'IFUNDEF';
+export const IEXPR = 'IEXPR';
+export const IEXPREVAL = 'IEXPREVAL';
+export const IMEMBER = 'IMEMBER';
+export const IENDSTATEMENT = 'IENDSTATEMENT';
+export const IARRAY = 'IARRAY';
 
 export function Instruction(type, value) {
   this.type = type;
