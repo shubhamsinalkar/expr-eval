@@ -115,7 +115,7 @@ export function factorial(a) { // a!
 }
 
 function isInteger(value) {
-  return isFinite(value) && (value === Math.round(value));
+  return Number.isFinite(value) && (value === Math.round(value));
 }
 
 var GAMMA_G = 4.7421875;
@@ -137,7 +137,7 @@ export function gamma(n) {
 
   if (isInteger(n)) {
     if (n <= 0) {
-      return isFinite(n) ? Infinity : NaN;
+      return Number.isFinite(n) ? Infinity : Number.NaN;
     }
 
     if (n > 171) {
