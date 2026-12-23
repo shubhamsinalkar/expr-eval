@@ -244,7 +244,7 @@ TokenStream.prototype.unescape = function (v) {
         if (!codePointPattern.test(codePoint)) {
           this.parseError('Illegal escape sequence: \\u' + codePoint);
         }
-        buffer += String.fromCharCode(parseInt(codePoint, 16));
+        buffer += String.fromCharCode(Number.parseInt(codePoint, 16));
         index += 4;
         break;
       default:
@@ -307,7 +307,7 @@ TokenStream.prototype.isRadixInteger = function () {
   }
 
   if (valid) {
-    this.current = this.newToken(TNUMBER, parseInt(this.expression.substring(startPos, pos), radix));
+    this.current = this.newToken(TNUMBER, Number.parseInt(this.expression.substring(startPos, pos), radix));
     this.pos = pos;
   }
   return valid;
@@ -364,7 +364,7 @@ TokenStream.prototype.isNumber = function () {
   }
 
   if (valid) {
-    this.current = this.newToken(TNUMBER, parseFloat(this.expression.substring(startPos, pos)));
+    this.current = this.newToken(TNUMBER, Number.parseFloat(this.expression.substring(startPos, pos)));
     this.pos = pos;
   } else {
     this.pos = resetPos;
